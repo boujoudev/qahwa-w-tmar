@@ -31,3 +31,6 @@ target_include_directories(projet PRIVATE external/stb)
 target_link_libraries(projet PRIVATE glad imgui glfw glm::glm assimp::assimp)
 # shaders/ and assets/ are read from the source tree, so the exe runs from any folder
 target_compile_definitions(projet PRIVATE ROOT_DIR="${CMAKE_SOURCE_DIR}/" GL_SILENCE_DEPRECATION)
+if(MSVC)
+  target_compile_options(projet PRIVATE /utf-8)  # sources contain UTF-8 comments (é, ×)
+endif()

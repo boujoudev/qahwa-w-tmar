@@ -25,11 +25,47 @@ c'est le maghrib, les lanternes s'allument et la vapeur monte de la cafetière.
 Le détail de chaque technique est expliqué dans [docs/NOTES.md](docs/NOTES.md) ; le rapport complet est
 [docs/Rapport_Qahwa_w_Tmar.docx](docs/Rapport_Qahwa_w_Tmar.docx).
 
-## Compiler et lancer (macOS)
+## Compiler et lancer
+
+Les ressources graphiques (modèles, textures, ciel HDR) ne sont pas dans le dépôt : le script
+`tools/fetch_assets.py` les télécharge depuis Poly Haven (licence CC0), une seule fois.
+
+### macOS
 
 ```
 brew install glfw glm assimp cmake
-python3 tools/fetch_assets.py      # télécharge les modèles, textures et le ciel HDR (Poly Haven, CC0)
+python3 tools/fetch_assets.py
+cmake -B build && cmake --build build -j8
+./build/projet
+```
+
+### Windows
+
+Prérequis : [Visual Studio 2022](https://visualstudio.microsoft.com/) avec « Développement Desktop en C++ »,
+[CMake](https://cmake.org/download/), [Git](https://git-scm.com/) et [Python 3](https://www.python.org/).
+Les bibliothèques s'installent avec [vcpkg](https://github.com/microsoft/vcpkg). Dans PowerShell :
+
+```
+git clone https://github.com/microsoft/vcpkg C:\vcpkg
+C:\vcpkg\bootstrap-vcpkg.bat
+C:\vcpkg\vcpkg install glfw3 glm assimp --triplet x64-windows
+
+git clone https://github.com/boujoudev/qahwa-w-tmar
+cd qahwa-w-tmar
+py tools\fetch_assets.py
+cmake -B build -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
+cmake --build build --config Release
+.\build\Release\projet.exe
+```
+
+Avec Visual Studio, l'exécutable est dans `build\Release\`. Le programme lit les shaders et les ressources dans le
+dossier du projet, il peut donc être lancé depuis n'importe où. La carte graphique doit supporter OpenGL 4.1.
+
+### Linux (Ubuntu / Debian)
+
+```
+sudo apt install build-essential cmake git libglfw3-dev libglm-dev libassimp-dev
+python3 tools/fetch_assets.py
 cmake -B build && cmake --build build -j8
 ./build/projet
 ```
