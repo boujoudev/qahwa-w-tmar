@@ -1,0 +1,8 @@
+build/
+assets/
+imgui.ini
+.DS_Store
+~$*
+# course material from the teacher, not ours to publish
+TP*.pdf
+Projet 26 27.pdf
